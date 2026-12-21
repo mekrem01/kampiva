@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampiva — Üniversite Öğrenci Kokpiti</title>
+  <meta name="description" content="Ders programı, devamsızlık, AGNO Etki Radarı, 3D bilgi kartları ve OLED Zen Odak tek Monolith Carbon kokpitte. %100 çevrimdışı ve reklamsız." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #141418;
+      --surface-2: #1c1c22;
+      --border: #27272d;
+      --border-strong: #383842;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Noto Sans Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle top architectural sheen */
+    .sheen {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 360px;
+      background: radial-gradient(ellipse at center, rgba(228, 228, 231, 0.08) 0%, rgba(9, 9, 11, 0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #1c1c21;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+    }
+    .brand-name {
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .ver-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e4e4e7;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s, background .15s, border-color .15s;
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #fafafa;
+      color: #09090b;
+    }
+    .btn-primary:hover { background: #e4e4e7; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: #52525b;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+      padding: 68px 0 72px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1.4px;
+      line-height: 1.07;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--muted); }
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 490px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .store-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+    .store-notes span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Phone Mockup (Pure CSS Monolith Preview) */
+    .phone {
+      max-width: 340px;
+      margin: 0 auto;
+      background: #0b0b0e;
+      border: 1px solid #2e2e36;
+      border-radius: 34px;
+      padding: 16px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1c1c21;
+    }
+    .phone-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+    }
+    .phone-brand img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+    .id-card {
+      background: linear-gradient(135deg, #2a2a31 0%, #1a1a20 55%, #121216 100%);
+      border: 1px solid #383842;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .id-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .id-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .id-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .barcode {
+      width: 96px;
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #d4d4d8 0px, #d4d4d8 2px,
+        transparent 2px, transparent 4px,
+        #a1a1aa 4px, #a1a1aa 5px,
+        transparent 5px, transparent 8px
+      );
+      opacity: 0.72;
+      margin-bottom: 4px;
+    }
+    .id-no {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .chip {
+      width: 26px;
+      height: 19px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #9a9aa3, #5a5a63);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hud-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .hud-top {
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .hud-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--emerald);
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+    .hud-course {
+      font-size: 12.5px;
+      font-weight: 900;
+      margin: 2px 0;
+    }
+    .hud-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .hud-foot {
+      border-top: 1px solid #222228;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .mini-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mini-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+    }
+    .mini-tile strong {
+      display: block;
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+    .mini-tile span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid #18181d; }
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+    .sec-desc {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #e4e4e7;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Security Verification Panel */
+    .sec-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: #d4d4d8;
+    }
+    .check-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--emerald);
+    }
+    .hash-box {
+      background: #0d0d11;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .hash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hash-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--emerald);
+      word-break: break-all;
+      background: #141418;
+      border: 1px solid #222228;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .steps {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .steps strong { color: #e4e4e7; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #18181d;
+      padding: 32px 0 44px;
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .foot-links {
+      display: flex;
+      gap: 20px;
+    }
+    .foot-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 42px 0 52px; gap: 36px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .sec-panel { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheen"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="Kampiva Logo" />
+        <span class="brand-name">KAMPIVA</span>
+        <span class="ver-pill" id="nav-ver">v3.1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#guvenlik">Güvenlik &amp; Doğrulama</a>
+        <a href="privacy.html">Gizlilik Politikası</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" id="nav-dl" href="#indir">APK İndir</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="indir" style="border-top:none;">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> %100 ÇEVRİMDIŞI · REKLAMSIZ · AÇIK DOĞRULAMALI</div>
+        <h1>Üniversite dönemin, <span>tek Monolith kokpitte.</span></h1>
+        <p class="hero-sub">
+          Ders programı, devamsızlık sınırı, AGNO Etki Radarı, 3D bilgi kartları ve OLED Zen Odak — sıfır sunucu, sıfır takipçi ve sade Titanyum Karbon tasarım.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="apk-download-btn" href="#">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="apk-btn-label">Android APK İndir (v3.1)</span>
+          </a>
+          <a class="btn btn-secondary" href="#guvenlik">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Güvenlik &amp; SHA-256
+          </a>
+        </div>
+        <div class="store-notes">
+          <span>Android 8.0+ · İmzalı Release APK</span>
+          <span>·</span>
+          <span>Google Play &amp; App Store: Yakında</span>
+        </div>
+      </div>
+
+      <div class="phone" aria-label="Kampiva Monolith arayüz önizlemesi">
+        <div class="phone-top">
+          <div class="phone-brand">
+            <img src="assets/icon.png" alt="" />
+            <span>KAMPIVA</span>
+          </div>
+          <span class="ver-pill">v3.1</span>
+        </div>
+        <div class="id-card">
+          <div class="id-title">MÜHENDİSLİK FAKÜLTESİ</div>
+          <div class="id-sub">Bilgisayar Mühendisliği</div>
+          <div class="id-bottom">
+            <div>
+              <div class="barcode"></div>
+              <div class="id-no">202610294</div>
+            </div>
+            <div class="chip"></div>
+          </div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-top">
+            <div>
+              <div class="hud-tag">ŞU AN</div>
+              <div class="hud-course">Algoritma &amp; Veri Yapıları</div>
+              <div class="hud-meta">D-201 · 13:30 – 15:00</div>
+            </div>
+            <div class="hud-tag">24 dk kaldı</div>
+          </div>
+          <div class="hud-foot">
+            <span>ODAK: 14sa 20dk</span>
+            <span>ÇAKIŞMA: Yok</span>
+          </div>
+        </div>
+        <div class="mini-bento">
+          <div class="mini-tile">
+            <strong>Sınav Takvimi</strong>
+            <span>Fizik I · 3 gün kaldı</span>
+          </div>
+          <div class="mini-tile">
+            <strong>Devamsızlık</strong>
+            <span>2/6 saat · Güvende</span>
+          </div>
+          <div class="mini-tile">
+            <strong>Veri Sağlığı</strong>
+            <span>Güvende · Yerel JSON</span>
+          </div>
+          <div class="mini-tile">
+            <strong>Kampiva Koç</strong>
+            <span>Risk analizi hazır</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler">
+      <div class="sec-label">ÖZELLİKLER</div>
+      <h2>Gereksiz kalabalık yok. Sadece işe yarayan araçlar.</h2>
+      <p class="sec-desc">Tüm üniversitelerle uyumlu, dönem boyunca internetsiz çalışan akademik kokpit.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Canlı HUD &amp; Çakışma Radarı</h3>
+          <p>Aktif dersini, kalan süreyi, dersliği ve haftalık programındaki olası saat çakışmalarını tek bakışta gösterir.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h3>3D Bilgi Kartları &amp; Mini Quiz</h3>
+          <p>Sağa/sola kaydırmalı 3D kartlar ve otomatik 4 şıklı Mini Quiz ile vize-final tekrarını hızlandırır.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>AGNO Etki Radarı</h3>
+          <p>AKTS ağırlıklarına göre hangi derste bir harf notu yükselmenin ortalamanı en çok artıracağını hesaplar.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <h3>OLED Zen Odak Modu</h3>
+          <p>Saf siyah OLED masa saati ve arka planda küçültülebilen Pomodoro sayacıyla pil dostu ders çalışma deneyimi.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h3>5 Stüdyo Teması</h3>
+          <p>Titanyum Karbon, Nordic İndigo, Mineral Zümrüt, Sıcak Kehribar ve Arktik Buz paletleri arasında anında geçiş.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Tam Çevrimdışı &amp; Yedeklenebilir</h3>
+          <p>Tüm notların, tahta fotoğrafların ve devamsızlık kayıtların yalnızca kendi telefonunda saklanır; tek tıkla JSON yedek alınır.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guvenlik">
+      <div class="sec-label">GÜVENLİK &amp; ŞEFFAFLIK</div>
+      <h2>Doğrudan APK kurulumu, tam doğrulama ile.</h2>
+      <p class="sec-desc">Google Play sürümü yayına girene kadar APK dosyasını doğrudan GitHub Releases üzerinden HTTPS ile sunuyoruz.</p>
+
+      <div class="sec-panel">
+        <div>
+          <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">Neden Kampiva güvenlidir?</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Hiçbir gizli arka plan servisi, reklam SDK'sı veya veri toplayıcı içermez.</p>
+          <ul class="check-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Sıfır Sunucu &amp; Sıfır Takipçi:</strong> Hesap açma zorunluluğu yok; verilerin cihazından dışarı çıkmaz.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Minimum İzin:</strong> Yalnızca isteğe bağlı yerel ders hatırlatıcısı bildirimi ve kendi tahta fotoğrafını eklemek için galeri erişimi.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>GitHub Releases &amp; İmzalı Release APK:</strong> Dosya doğrudan HTTPS üzerinden dağıtılır ve SHA-256 parmak iziyle doğrulanabilir.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hash-box">
+          <div class="hash-head">
+            <span>SHA-256 DOĞRULAMA KODU</span>
+            <span id="apk-size">v3.1 · Release</span>
+          </div>
+          <div class="hash-val" id="sha256-text">2f7585ac32b74f112891793210c52ef2fd28c573d08f58f4ddaf19dca977fd6e</div>
+          <button class="btn btn-secondary btn-sm" id="copy-sha" type="button" style="width:100%;">SHA-256 Kodunu Kopyala</button>
+          <div class="steps">
+            <div><strong>1.</strong> İndirilen <code>Kampiva-v3.1.apk</code> dosyasına dokun.</div>
+            <div><strong>2.</strong> Android sorarsa tarayıcın için <em>"Bu kaynaktan izin ver"</em> seçeneğini aç.</div>
+            <div><strong>3.</strong> Kurulumu tamamla ve güvenle kullan.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>© 2026 Kampiva · Tüm üniversite öğrencileri için geliştirildi.</div>
+      <div class="foot-links">
+        <a href="privacy.html">Gizlilik Politikası</a>
+        <a href="#guvenlik">Güvenlik</a>
+        <a id="github-release-link" href="#indir">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // === TEK YERDEN GÜNCELLEME AYARLARI ===
+    // GitHub'da ilk Release'i yayınladıktan sonra sadece bu 3 satırı güncelle:
+    const KAMPIVA_RELEASE = {
+      version: 'v3.1',
+      apkUrl: 'https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.1.apk',
+      releasesPage: 'https://github.com/mekrem01/kampiva/releases',
+      sha256: '2f7585ac32b74f112891793210c52ef2fd28c573d08f58f4ddaf19dca977fd6e'
+    };
+
+    document.getElementById('nav-ver').textContent = KAMPIVA_RELEASE.version;
+    document.getElementById('apk-btn-label').textContent = `Android APK İndir (${KAMPIVA_RELEASE.version})`;
+    document.getElementById('apk-download-btn').href = KAMPIVA_RELEASE.apkUrl;
+    document.getElementById('nav-dl').href = KAMPIVA_RELEASE.apkUrl;
+    document.getElementById('github-release-link').href = KAMPIVA_RELEASE.releasesPage;
+    document.getElementById('sha256-text').textContent = KAMPIVA_RELEASE.sha256;
+
+    document.getElementById('copy-sha').addEventListener('click', async () => {
+      const btn = document.getElementById('copy-sha');
+      try {
+        await navigator.clipboard.writeText(KAMPIVA_RELEASE.sha256);
+        btn.textContent = 'Kopyalandı';
+        setTimeout(() => { btn.textContent = 'SHA-256 Kodunu Kopyala'; }, 1800);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
