@@ -1,63 +1,492 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kampiva — Üniversite hayatın, tek yerde.</title>
-<meta name="description" content="Ders programı, devamsızlık, sınav takvimi ve AGNO hesabı için çevrimdışı Android uygulaması.">
-<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="style.css">
-<script defer src="release.js"></script><script defer src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>Kampiva v3.2.0 — Üniversite hayatın, tek yerde.</title>
+<meta name="description" content="Ders programı, akıllı devamsızlık, OLED masa saati odak modu ve Tahta Yakala için %100 çevrimdışı, reklamsız Android uygulaması.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kampiva v3.2.0 — Üniversite hayatın, tek yerde.">
+<meta property="og:description" content="Mat Inter arayüz, vektörel Öğrenci Kimliği, tam ekran OLED Masa Saati ve Tahta Yakala. %100 çevrimdışı, reklamsız, 0 takipçi.">
+<meta property="og:image" content="assets/v32-bugun.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="release.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
+
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5v6Q4 18 12 22q8-4 8.5-10.5v-6Z M8 12l3 3 5-6"/></symbol>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-<symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h2v2h-2zm6-1v3m-7 4h3m4-1v1h-1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5.2v5.8c0 5.3 3.4 9.7 8 11 4.6-1.3 8-5.7 8-11V5.2Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h2v2h-2zm6-1v3m-7 4h3m4-1v1h-1"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+  <symbol id="i-uni" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-6h6v6"/></symbol>
 </svg>
-<main>
-<section class="hero" id="bas">
-<svg class="waves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
-<header><a href="#bas" class="brand"><img src="assets/icon.png" width="36" height="36" alt="">Kampiva</a>
-<nav id="nav"><a href="#ozellikler">Özellikler</a><a href="#gizlilik">Gizlilik</a><a href="#dogrula">Güvenlik</a></nav>
-<a class="top apk" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.1.apk">APK indir <svg><use href="#down"/></svg></a>
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+
+<header class="glass-header" id="topHeader">
+  <div class="header-inner">
+    <a href="#bas" class="brand">
+      <img src="assets/icon.png" width="30" height="30" alt="">
+      Kampiva
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Ana menü">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#guvenlik">Güvenlik</a>
+      <a href="#v320">v3.2.0</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-header apk" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.2.0.apk">
+        <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+        İndir
+      </a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menü">
+        <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
-<div class="intro">
-<h1>Üniversite hayatın,<br><span>tek yerde.</span></h1>
-<p>Ders programın, devamsızlığın, sınavların ve notların.<br> İnternet gerekmez. Reklam ve takip yok.</p>
-<div class="actions" id="indir"><a class="primary apk" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.1.apk"><svg><use href="#down"/></svg>Android için indir</a><button class="scan"><svg><use href="#qr"/></svg>QR kod</button></div>
-<div class="trust"><svg aria-hidden="true"><use href="#shield"/></svg><span>RSA-2048 imzalı APK · <span class="version">v3.1</span></span><a href="#dogrula">SHA-256 doğrula ↓</a></div>
-</div>
-<noscript><style>.scan,#copy,#drop,.help,#menu,.showcase,#ozellikler,nav{display:none!important}.hero{padding-bottom:48px}</style><p style="color:white">Galeri, QR kod ve dosya kontrolü için JavaScript gerekir.</p></noscript>
-<div class="showcase" aria-label="Kampiva ekranlarını büyüt"><button data-screen="devam"></button><button data-screen="bugun"></button><button data-screen="dersler"></button></div>
-</section>
-<section id="ozellikler" class="features width">
-<div><small>01 — ÖZELLİKLER</small><h2>Bir haftadan<br>bir döneme.</h2>
-<div id="list"></div></div>
-<figure><button id="preview"></button><figcaption>Kampiva <span class="version">v3.1</span> · Uygulamanın demo verileriyle<br><button id="enlarge">Ekranı büyüt ↗</button></figcaption></figure>
-</section>
-<section id="gizlilik"><div class="width split">
-<div><small>02 — GİZLİLİK</small><h2>Verilerin<br>telefonunda kalır.</h2><a href="privacy.html">Gizlilik politikası ↗</a></div>
-<div><h3>İnternetsiz çalışır</h3><p>Kampiva, derslerini ve notlarını cihazında yerel JSON dosyalarında saklar. Telefon değiştirirken yedeğini kendin dışa aktarabilirsin.</p>
-<h3>İzinler senin kontrolünde</h3><p>Ders hatırlatıcıları için bildirim izni isteğe bağlıdır. Dosya seçiciyle ekleyeceğin fotoğrafı veya yedeği sen seçersin.</p>
-<h3>Konum ve rehber izni istemez</h3><p>Reklam SDK’sı, analitik izleyici veya kullanıcı profilleme aracı içermez.</p></div>
-</div></section>
-<section id="dogrula" class="width split">
-<div><small>03 — GÜVENLİK</small><h2>Kurulumdan önce<br>dosyayı doğrula.</h2><p>Kampiva <span class="version">v3.1</span>, RSA-2048 anahtarıyla imzalandı. APK doğrudan GitHub Releases üzerinden indirilir. Dosyayı seçtiğinde tarayıcın SHA-256 özetini hesaplar ve bu sayfadaki değerle karşılaştırır.</p><a id="releases" href="https://github.com/mekrem01/kampiva/releases">GitHub sürümlerini incele ↗</a>
-<details><summary>İmza sertifikası ve izinler</summary>
-<p>APK Signature Scheme v2 · RSA-2048</p>
-<b>Sertifikanın SHA-256 parmak izi</b><code>c9fc015e07fd003f4e7384ea95108a7fc5063b33ff2040c9069343b515d835be</code>
-<p>Bu değer imzalayan sertifikaya aittir. Dosya kontrolü yalnızca APK’nın SHA-256 özetini karşılaştırır.</p>
-<p>Bu sürümün Android izin listesinde internet, konum ve rehber erişimi yok. Bildirim izni isteğe bağlı.</p><a href="privacy.html">Gizlilik politikasını oku ↗</a></details></div>
-<div><div class="hashrow"><b>APK · SHA-256</b><button id="copy">Özeti kopyala</button></div><code id="hash">2f7585ac32b74f112891793210c52ef2fd28c573d08f58f4ddaf19dca977fd6e</code>
-<label id="drop"><input type="file" accept=".apk" id="file"><svg><use href="#down"/></svg><b>APK’yı seç veya buraya bırak</b><span>Dosya tarayıcında kalır, yüklenmez.</span></label>
-<p role="status" id="result"></p><button class="help">Android’de nasıl kurulur? ↗</button></div>
-</section>
-<footer><h2>Kampiva’yı indir.</h2><div class="actions"><a class="apk primary" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.1.apk"><svg><use href="#down"/></svg>Android için indir</a><button class="scan"><svg><use href="#qr"/></svg>QR kod</button></div>
-<a class="safe" href="#dogrula"><svg><use href="#shield"/></svg>İmzalı APK · Dosyayı doğrula ↑</a><p>Ücretsiz · Google Play ve iOS yakında.</p><div class="width foot"><a href="#bas" class="brand"><img src="assets/icon.png" width="36" height="36" alt="">Kampiva</a><a href="privacy.html">Gizlilik politikası</a></div></footer>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="bas">
+    <svg class="waves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="intro">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>Kampiva <span class="version">v3.2.0</span> · Mat Studio &amp; OLED</span>
+      </div>
+      <h1>Üniversite hayatın,<br><span>tek yerde.</span></h1>
+      <p class="lead">Ders programın, akıllı devamsızlığın, OLED masa saati odak modun ve tahta arşivin. İnternet gerekmez. Reklam ve takipçi yok.</p>
+
+      <div class="actions" id="indir">
+        <a class="btn-primary apk" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.2.0.apk">
+          <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+          <span>Android için indir (<span class="size num">56.4 MB</span>)</span>
+        </a>
+        <button class="btn-secondary scan" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>
+          QR kod
+        </button>
+      </div>
+
+      <div class="trust-line">
+        <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>RSA-2048 İmzalı · <span class="version num">v3.2.0</span> · 0 Takipçi</span>
+        <a href="#guvenlik">SHA-256 doğrula ↓</a>
+      </div>
+    </div>
+
+    <div class="showcase" aria-label="Kampiva v3.2.0 ekran görüntüleri">
+      <button class="device" type="button" data-screen="devam" aria-label="Devamsızlık ekranını büyüt">
+        <span class="glass"><img src="assets/v32-devam.png" width="780" height="1688" alt="Kampiva v3.2.0 Devamsızlık ekranı"></span>
+      </button>
+      <button class="device" type="button" data-screen="bugun" aria-label="Bugün ekranını büyüt">
+        <span class="glass"><img src="assets/v32-bugun.png" width="780" height="1688" alt="Kampiva v3.2.0 Bugün ekranı ve vektörel Öğrenci Kimliği"></span>
+      </button>
+      <button class="device" type="button" data-screen="dersler" aria-label="Dersler ekranını büyüt">
+        <span class="glass"><img src="assets/v32-dersler.png" width="780" height="1688" alt="Kampiva v3.2.0 Dersler ekranı"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BENTO GRID -->
+  <section id="ozellikler" class="section width">
+    <div class="section-head">
+      <span class="eyebrow">01 — İnteraktif Vitrin</span>
+      <h2>Bir dersten<br>tüm döneme.</h2>
+      <p>Kampiva v3.2.0’ın öne çıkan bileşenlerini kurmadan önce doğrudan burada dene.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Card 1: 3D Flippable Student ID -->
+      <article class="bento-card span-7">
+        <div>
+          <div class="card-meta">
+            <span class="card-tag">Etkileşimli · 3D Kimlik</span>
+            <button type="button" class="pill-btn" id="flipIdBtn">
+              <svg class="ic" aria-hidden="true"><use href="#i-flip"/></svg>
+              Kartı çevir
+            </button>
+          </div>
+          <h3 class="card-title">Çevrilebilir Dijital Öğrenci Kimliği</h3>
+          <p class="card-desc">Bölümüne göre otomatik çizilen 5 minimalist vektörel desen. Kartı çevirerek arka yüzdeki taranabilir Sınıf Kodu QR paylaşımını ve dönem özetini gör.</p>
+        </div>
+
+        <div class="id-stage" id="idStage" role="button" tabindex="0" aria-pressed="false" aria-label="Öğrenci kimliğini çevir">
+          <div class="id-flipper">
+            <!-- Front -->
+            <div class="id-face">
+              <svg class="id-blueprint" id="idBlueprint" viewBox="0 0 220 180" aria-hidden="true">
+                <g stroke="#7cc4fa" stroke-width="1.2" fill="none">
+                  <path d="M24 34 L94 24 L158 58 L198 30 M94 24 L112 96 L186 112 M44 128 L112 96 L146 154 M158 58 L186 112 L146 154"/>
+                  <circle cx="24" cy="34" r="3" fill="#7cc4fa"/>
+                  <circle cx="94" cy="24" r="3" fill="#7cc4fa"/>
+                  <circle cx="158" cy="58" r="3.5" fill="#7cc4fa"/>
+                  <circle cx="198" cy="30" r="2.5" fill="#7cc4fa"/>
+                  <circle cx="112" cy="96" r="3.5" fill="#7cc4fa"/>
+                  <circle cx="186" cy="112" r="3" fill="#7cc4fa"/>
+                  <circle cx="44" cy="128" r="2.5" fill="#7cc4fa"/>
+                  <circle cx="146" cy="154" r="3" fill="#7cc4fa"/>
+                </g>
+              </svg>
+              <div class="id-top">
+                <span class="id-uni">
+                  <svg class="ic" style="width:14px;height:14px" aria-hidden="true"><use href="#i-uni"/></svg>
+                  KAMPİVA TEKNİK ÜNİVERSİTESİ
+                </span>
+                <span class="id-flip-icon" aria-hidden="true">
+                  <svg class="ic"><use href="#i-flip"/></svg>
+                </span>
+              </div>
+              <div class="id-mid">
+                <div class="id-name">Ege Karahan</div>
+                <div class="id-dept" id="idDept">Bilgisayar Mühendisliği</div>
+              </div>
+              <div class="id-barcode-wrap">
+                <div class="id-barcode" aria-hidden="true"></div>
+                <div class="id-number">202514082</div>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="id-face id-back">
+              <div class="id-back-qr">
+                <div class="qr-frame">
+                  <img src="assets/qr.svg" width="84" height="84" alt="Sınıf Kodu QR önizlemesi">
+                </div>
+                <span class="id-short-code num">KMP·4F9A</span>
+              </div>
+              <div class="id-back-stats">
+                <div class="id-stats-row">
+                  <div class="id-stat">
+                    <span>Dönem GNO</span>
+                    <strong class="num">3.21</strong>
+                  </div>
+                  <div class="id-stat">
+                    <span>AGNO</span>
+                    <strong class="num">3.24</strong>
+                  </div>
+                  <div class="id-stat">
+                    <span>AKTS</span>
+                    <strong class="num">30</strong>
+                  </div>
+                </div>
+                <p class="id-back-note">Sınıf Kodu yalnızca ders programını aktarır; notlarını, yoklamanı ve kişisel bilgilerini içermez.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="id-dept-pills" role="group" aria-label="Bölüm deseni seç">
+          <button type="button" class="dept-pill active" data-pattern="eng">Mühendislik</button>
+          <button type="button" class="dept-pill" data-pattern="arch">Mimarlık</button>
+          <button type="button" class="dept-pill" data-pattern="med">Tıp</button>
+          <button type="button" class="dept-pill" data-pattern="law">Hukuk</button>
+        </div>
+      </article>
+
+      <!-- Card 2: Interactive Pure-Black OLED Desk Clock -->
+      <article class="bento-card span-5">
+        <div>
+          <div class="card-meta">
+            <span class="card-tag">Etkileşimli · Saf #000000</span>
+          </div>
+          <h3 class="card-title">OLED Masa Saati Modu</h3>
+          <p class="card-desc">Tam ekran ve yatay destekli, yanık korumalı masa saati. Gece kısık modunu ve sayacı burada canlı dene.</p>
+        </div>
+
+        <div class="oled-frame" id="oledFrame">
+          <div class="oled-display">
+            <div class="oled-context">
+              <span id="oledContextLabel">Veri Yapıları · Odak</span>
+              <span class="oled-dots" aria-hidden="true">
+                <i class="on"></i><i class="on"></i><i></i><i></i>
+              </span>
+            </div>
+            <div class="oled-digits" id="oledDigits">24:58</div>
+            <div class="oled-sub num" id="oledSub">10:20 · Bitiş 10:45 · Sonraki: Ayrık Mat 12:00</div>
+          </div>
+
+          <div class="oled-controls">
+            <button type="button" class="oled-btn primary" id="oledToggle">
+              <svg class="ic" id="oledToggleIcon" aria-hidden="true"><use href="#i-pause"/></svg>
+              <span id="oledToggleText">Duraklat</span>
+            </button>
+            <button type="button" class="oled-btn" id="oledDim" aria-pressed="false">
+              <svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>
+              Gece Kısık
+            </button>
+          </div>
+
+          <div class="oled-progress-track">
+            <div class="oled-progress-fill" id="oledProgress"></div>
+          </div>
+        </div>
+
+        <div class="oled-mode-pills" role="group" aria-label="OLED odak süresi seç">
+          <button type="button" class="mode-pill active" data-oled-mins="25" data-oled-label="Veri Yapıları · Odak" data-oled-sub="10:20 · Bitiş 10:45 · Sonraki: Ayrık Mat 12:00">25 dk Odak</button>
+          <button type="button" class="mode-pill" data-oled-mins="50" data-oled-label="Veri Yapıları · Derin" data-oled-sub="10:20 · Bitiş 11:10 · Sonraki: Ayrık Mat 12:00">50 dk Derin</button>
+          <button type="button" class="mode-pill" data-oled-mins="5" data-oled-label="Mola" data-oled-sub="10:20 · Bitiş 10:25 · Kısa dinlenme">5 dk Mola</button>
+        </div>
+      </article>
+
+      <!-- Card 3: Smart Attendance & Simulator -->
+      <article class="bento-card span-6">
+        <div>
+          <span class="card-tag amber">Kritik Uyarı &amp; Simülatör</span>
+          <h3 class="card-title">Akıllı Devamsızlık &amp; “Derse gitmezsem?”</h3>
+          <p class="card-desc">Her dersin devam oranını ve oturum saatini ayrı takip et. Sınıra yaklaşan derslerde sakin amber uyarısıyla kalan hakkını tek bakışta gör.</p>
+        </div>
+
+        <div class="mini-ui" id="simBox" aria-label="Devamsızlık kartı önizlemesi">
+          <div class="att-head">
+            <div>
+              <div class="att-course">Sayısal Tasarım</div>
+              <div class="att-meta num">Teori · Çar · 10:00–11:45 · 12 sa limit</div>
+            </div>
+            <div class="att-left" aria-live="polite">
+              <strong class="num" id="simHours">2 saat</strong>
+              <span id="simLabel">kaldı</span>
+            </div>
+          </div>
+          <div class="att-bar" aria-hidden="true"><i></i></div>
+          <div class="att-summary num" id="simSummary" aria-live="polite">10 / 12 saat kullanıldı · 1 oturum kaçırırsan sınırda</div>
+          <div class="att-actions">
+            <span class="mini-pill amber">
+              <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+              Kayıt ekle
+            </span>
+            <button type="button" class="mini-pill secondary" id="simToggle" aria-pressed="false">
+              <svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>
+              <span id="simBtnText">1 oturum kaçırsam?</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: One-Tap Tahta Yakala -->
+      <article class="bento-card span-6">
+        <div>
+          <span class="card-tag">Kampiva Pano</span>
+          <h3 class="card-title">Tek Dokunuşta “Tahta Yakala”</h3>
+          <p class="card-desc">Canlı ders kartından veya ders detayından çekilen tahta/slayt fotoğrafı ekstra ders seçtirmeden otomatik o derse, tarihe ve dönem haftasına etiketlenir.</p>
+        </div>
+
+        <div class="mini-ui pano-flow" aria-label="Tahta Yakala akışı">
+          <div class="pano-live-row">
+            <span class="pano-live-label" id="panoCourse"><i></i>ŞU ANDA · Veri Yapıları ve Algoritmalar</span>
+            <button type="button" class="pano-capture-chip" id="panoCaptureBtn">
+              <svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>
+              Tahta Yakala
+            </button>
+          </div>
+          <div class="pano-saved" id="panoSaved" aria-live="polite">
+            <div class="pano-thumb" aria-hidden="true">
+              <svg class="ic"><use href="#i-camera"/></svg>
+            </div>
+            <div class="pano-saved-text">
+              <strong id="panoTitle">Veri Yapıları · Pano’ya eklendi</strong>
+              <span class="num" id="panoMeta">Tahta · 15. Hafta · 29 Ara · Çevrimdışı galeri</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Mini Toolkit Strip -->
+      <div class="toolkit-strip span-12">
+        <span class="toolkit-label">Tüm yardımcı araçlar dahil:</span>
+        <div class="toolkit-pills">
+          <span class="tool-pill">AGNO Simülatörü</span>
+          <span class="tool-pill">14 Haftalık .ics Takvim</span>
+          <span class="tool-pill">Hızlı Kampüs Bağlantıları</span>
+          <span class="tool-pill">Sınıf Koduyla İçe Aktar</span>
+          <span class="tool-pill">JSON Yedekleme</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT v3.2.0 RELEASE STRIP -->
+  <section id="v320" class="width" style="padding: 8px 0 0;">
+    <div class="release-strip">
+      <div class="release-strip-info">
+        <div class="release-strip-top">
+          <span class="release-pill num">Kampiva <span class="version">v3.2.0</span></span>
+          <span class="release-date num">30 Aralık 2026 · 56.4 MB · Temiz İlk Kurulum</span>
+        </div>
+        <p>Mat Inter arayüz, vektörel kimlik, yatay OLED Masa Saati, Tahta Yakala ve Android güvenlik sıkılaştırmaları. Mevcut v3.1 kullanıcıları verilerini kaybetmeden doğrudan üzerine kurabilir.</p>
+      </div>
+      <div class="release-strip-actions">
+        <a class="pill-btn" href="https://github.com/mekrem01/kampiva/releases">Sürüm notları ↗</a>
+        <a class="btn-header apk" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.2.0.apk">
+          <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+          APK İndir
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING TRUST CARDS + 30-SECOND INSTALL -->
+  <section id="guvenlik" class="section width">
+    <div class="section-head">
+      <span class="eyebrow">02 — Mühendislik &amp; Güvenlik</span>
+      <h2>Şeffaf mimari,<br>doğrulanabilir imza.</h2>
+      <p>Kampiva hiçbir sunucuya bağlanmaz; izin listesi, güvenlik yapılandırması ve SHA-256 özeti açıktır.</p>
+    </div>
+
+    <div class="trust-grid">
+      <!-- Trust Card 1: Only 1 Permission -->
+      <article class="trust-card">
+        <span class="card-tag">İzin Disiplini</span>
+        <h3>Sadece 1 İzin</h3>
+        <p>Gereksiz hiçbir cihaz verisine erişmez. Tahta Yakala ve yedekleme Android’in kendi sistem seçicisiyle çalışır.</p>
+        <div class="perm-list">
+          <span class="perm-no">Konum ✕</span>
+          <span class="perm-no">Rehber ✕</span>
+          <span class="perm-no">Mikrofon ✕</span>
+          <span class="perm-no">Depolama ✕</span>
+          <span class="perm-yes">POST_NOTIFICATIONS ✓</span>
+        </div>
+      </article>
+
+      <!-- Trust Card 2: 100% Offline & Hardened -->
+      <article class="trust-card">
+        <span class="card-tag">Gizlilik &amp; Sertleştirme</span>
+        <h3>%100 Çevrimdışı &amp; Sıkılaştırılmış</h3>
+        <p>Sunucu yok, üyelik yok, reklam ve takipçi SDK’sı yok. Verilerin şifresiz otomatik bulut yedeğine sızmaz ve düz HTTP trafiği kapalıdır.</p>
+        <div class="hardening-chips">
+          <code>allowBackup="false"</code>
+          <code>usesCleartextTraffic="false"</code>
+          <code>0 Takipçi</code>
+        </div>
+      </article>
+
+      <!-- Trust Card 3: Verifiable RSA-2048 Signature -->
+      <article class="trust-card">
+        <span class="card-tag">Doğrulanabilir APK</span>
+        <h3>RSA-2048 İmzalı</h3>
+        <p>Final <strong class="num">Kampiva-<span class="version">v3.2.0</span>.apk</strong> (<span class="size num">56.4 MB</span>) dosyasının SHA-256 özeti:</p>
+        <div class="hash-box">
+          <div class="hash-top">
+            <span>APK · SHA-256</span>
+            <button type="button" id="copy">Kopyala</button>
+          </div>
+          <code id="hash">fedcb5e7ec59a059cf90a132faa1eebc705aeb4d003f7a4afe998a00b9461299</code>
+        </div>
+        <details class="cert-details">
+          <summary>İmza sertifikası parmak izi &amp; GitHub Releases</summary>
+          <div class="cert-body">
+            <span>APK Signature Scheme v2 · RSA-2048 (CN=Kampiva, O=Kampiva, C=TR)</span>
+            <code class="cert-code">c9fc015e07fd003f4e7384ea95108a7fc5063b33ff2040c9069343b515d835be</code>
+            <a id="releases" href="https://github.com/mekrem01/kampiva/releases">GitHub Releases sayfasını aç ↗</a>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <!-- 30-Second Install Guide -->
+    <div class="install-wrap">
+      <div class="install-head">
+        <h3>30 Saniyede Kurulum</h3>
+        <span>Android 7.0+ · Mevcut Kampiva kullanıcıları verilerini kaybetmeden doğrudan üzerine kurabilir</span>
+      </div>
+      <div class="install-steps">
+        <div class="install-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>APK dosyasını indir</strong>
+            <p><span class="num">Kampiva-<span class="version">v3.2.0</span>.apk</span> (<span class="size num">56.4 MB</span>) dosyasını doğrudan indir veya QR kodu tara.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Kuruluma izin ver</strong>
+            <p>Android kurulum ekranında yalnızca bu kaynak için “Bu kaynağa izin ver” seçeneğini aç.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Temiz başlangıç yap</strong>
+            <p>Kurulumu tamamla — kendi profilini oluştur, ilk dersini ekle veya arkadaşının Sınıf Kodunu tara.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="width">
+      <h2>Kampiva’yı indir.</h2>
+      <div class="actions">
+        <a class="btn-primary apk" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.2.0.apk">
+          <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+          <span>Android için indir (<span class="version">v3.2.0</span>)</span>
+        </a>
+        <button class="btn-secondary scan" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>
+          QR kod
+        </button>
+      </div>
+      <p class="foot-sub">Ücretsiz · Çevrimdışı · Reklamsız · <span class="size num">56.4 MB</span></p>
+      <div class="foot-bar">
+        <a href="#bas" class="brand">
+          <img src="assets/icon.png" width="28" height="28" alt="">
+          Kampiva
+        </a>
+        <div class="foot-links">
+          <a href="privacy.html">Gizlilik Politikası</a>
+          <a href="https://github.com/mekrem01/kampiva/releases">GitHub Releases</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </main>
-<dialog id="gallery" aria-labelledby="slideName"><div class="bar"><b id="slideName" aria-live="polite"></b><form method="dialog"><button aria-label="Kapat">×</button></form></div>
-<img id="full" alt=""><div class="bar"><button id="prev" aria-label="Önceki ekran">←</button><span id="position"></span><button id="next" aria-label="Sonraki ekran">→</button></div>
-<div class="caption">Kampiva <span class="version">v3.1</span> · Demo verileri</div></dialog>
-<dialog id="phone" aria-label="Telefonunla indir"><form method="dialog"><button aria-label="Kapat">×</button></form><h3>Telefonunla indir</h3><img src="assets/qr.svg" alt="Kampiva indirme sayfasının QR kodu" width="220" height="220"><p>Android kameranla kodu tara. Açılan Kampiva sayfasında “Android için indir”e dokun.</p></dialog>
-<dialog id="guide" aria-label="Android kurulumu"><form method="dialog"><button aria-label="Kapat">×</button></form><h3>Android’e kurulum</h3><ol><li>İndirme tamamlanınca <b>Kampiva-<span class="version">v3.1</span>.apk</b> dosyasını aç.</li><li>Android isterse yalnızca dosyayı açtığın uygulama için “Bu kaynaktan izin ver”i etkinleştir.</li><li>“Yükle”ye dokun. Kurulumdan sonra bu izni tekrar kapatabilirsin.</li></ol><p>Güvenlik uyarısı alırsan kurulumu durdur ve dosyayı doğrula.</p><a href="#dogrula">SHA-256 kontrolü ↓</a></dialog>
-</body></html>
+
+<!-- QR Download Modal -->
+<dialog id="phone" aria-labelledby="qrTitle">
+  <div class="modal-bar">
+    <h3 id="qrTitle">Telefonunla indir</h3>
+    <form method="dialog"><button class="modal-close" aria-label="Kapat">×</button></form>
+  </div>
+  <div class="qr-modal-box">
+    <img src="assets/qr.svg" width="196" height="196" alt="Kampiva v3.2.0 APK indirme QR kodu">
+  </div>
+  <p class="modal-desc">Android telefonunun kamerasıyla kodu okut; doğrudan <strong>Kampiva-<span class="version">v3.2.0</span>.apk</strong> (<span class="size num">56.4 MB</span>) indirmesi başlar.</p>
+  <a class="btn-primary apk modal-direct" href="https://github.com/mekrem01/kampiva/releases/latest/download/Kampiva-v3.2.0.apk">
+    <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+    Doğrudan indir
+  </a>
+</dialog>
+
+<!-- Lightbox Gallery Modal -->
+<dialog id="gallery" aria-labelledby="slideName">
+  <div class="modal-bar">
+    <b id="slideName" aria-live="polite"></b>
+    <form method="dialog"><button class="modal-close" aria-label="Kapat">×</button></form>
+  </div>
+  <img id="full" alt="">
+  <div class="gallery-nav">
+    <button id="prev" type="button" aria-label="Önceki ekran">←</button>
+    <span id="position" class="num"></span>
+    <button id="next" type="button" aria-label="Sonraki ekran">→</button>
+  </div>
+</dialog>
+
+</body>
+</html>
